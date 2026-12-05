@@ -1,33 +1,25 @@
-using System.Runtime.CompilerServices;
-
 public class World
 {
-    private int _width; 
+    private int _width;
     private int _height;
     private int _turn;
     private List<Organism> _organisms;
     private Random _random;
-    private int totalOrganisms;
+
 
     public World(int width, int height)
     {
         _width = width;
-    _height = height;
-    _turn = 0;
-    _organisms = new List<Organism>();
-    _random = new Random();
+        _height = height;
+        _turn = 0;
+        _organisms = new List<Organism>();
+        _random = new Random();
     }
 
 
     public int GetWidth()
     {
         return _width;
-    }
-
-
-    public int GetOrganismCount()
-    {
-        return _organisms.Count;
     }
 
 
@@ -49,9 +41,15 @@ public class World
     }
 
 
+    public int GetOrganismCount()
+    {
+        return _organisms.Count;
+    }
+
+
     public bool IsInBounds(int x, int y)
     {
-        if(x >= 0 && y >= 0 && x < _width && y < _height)
+        if (x >= 0 && y >= 0 && x < _width && y < _height)
         return true;
         else
         return false;
@@ -62,7 +60,7 @@ public class World
     {
         foreach (Organism organism in _organisms)
         {
-            if(organism.GetX() == x && organism.GetY() == y)
+            if (organism.GetX() == x && organism.GetY() == y)
             {
                 return organism;
             }
@@ -72,7 +70,7 @@ public class World
 
 
     public bool IsTileEmpty(int x, int y)
-    {    
+    {
         return IsInBounds(x, y) && GetOrganismAt(x, y) == null;
     }
 
@@ -97,7 +95,7 @@ public class World
 
     public bool TryGetEmptyNeighbor(int x, int y, out int newX, out int newY)
     {
-         int[] dx = { 0, 0, -1, 1 };
+        int[] dx = { 0, 0, -1, 1 };
         int[] dy = { -1, 1, 0, 0 };
 
         int start = _random.Next(4);
@@ -137,12 +135,12 @@ public class World
     {
         _turn++;
         foreach (Organism organism in GetOrganisms())
+        {
+            if (organism.IsAlive())
             {
-                if (organism.IsAlive())
-                {
-                    organism.Act(this);
-                }
+                organism.Act(this);
             }
+        }
         RemoveDead();
     }
 }

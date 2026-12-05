@@ -1,15 +1,13 @@
-using System.Linq.Expressions;
-
 public abstract class Organism
 {
-    protected string _name ;
+    protected string _name;
     protected char _symbol;
     protected int _energy;
     protected int _age;
     protected int _x;
     protected int _y;
     protected int _maxEnergy;
-    
+
 
     public Organism(string name, char symbol, int energy, int x, int y, int maxEnergy)
     {
@@ -25,7 +23,7 @@ public abstract class Organism
 
     protected void AgeUp()
     {
-        _age ++;
+        _age++;
     }
 
 
@@ -67,7 +65,7 @@ public abstract class Organism
 
     public bool IsAlive()
     {
-        if(_energy>0)
+        if (_energy > 0)
         return true;
         else
         return false;
@@ -77,7 +75,7 @@ public abstract class Organism
     public void GainEnergy(int amount)
     {
         _energy += amount;
-        if(_energy> _maxEnergy)
+        if (_energy > _maxEnergy)
         _energy = _maxEnergy;
     }
 
@@ -85,6 +83,12 @@ public abstract class Organism
     public void LoseEnergy(int amount)
     {
         _energy -= amount;
+    }
+
+
+    public void Kill()
+    {
+        _energy = 0;
     }
 
 
